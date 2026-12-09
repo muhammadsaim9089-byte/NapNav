@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WakeMe - Day Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#fbf8ff",
+                    "surface-bright": "#fbf8ff",
+                    "surface-tint": "#4f44e2",
+                    "inverse-on-surface": "#f0efff",
+                    "on-background": "#161a2e",
+                    "surface-dim": "#d6d8f3",
+                    "primary-fixed": "#e3dfff",
+                    "surface-container-low": "#f3f2ff",
+                    "secondary-fixed": "#b6ebff",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#c4c0ff",
+                    "tertiary-container": "#6c5fef",
+                    "on-secondary-fixed": "#001f28",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#e3dfff",
+                    "on-error": "#ffffff",
+                    "outline-variant": "#c7c4d8",
+                    "primary-container": "#675df9",
+                    "on-secondary-fixed-variant": "#004e60",
+                    "inverse-primary": "#c4c0ff",
+                    "on-tertiary-container": "#fffbff",
+                    "secondary-container": "#00d2ff",
+                    "on-tertiary-fixed-variant": "#3c28bf",
+                    "on-primary-container": "#fffbff",
+                    "surface-container-high": "#e5e6ff",
+                    "error": "#ba1a1a",
+                    "on-surface-variant": "#464555",
+                    "on-primary-fixed-variant": "#3622ca",
+                    "surface-container-highest": "#dee1fc",
+                    "surface-variant": "#dee1fc",
+                    "on-tertiary-fixed": "#140067",
+                    "on-error-container": "#93000a",
+                    "surface": "#fbf8ff",
+                    "secondary": "#00677f",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2b2f44",
+                    "primary": "#4d41df",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#00566a",
+                    "tertiary": "#5343d4",
+                    "on-primary-fixed": "#100069",
+                    "surface-container": "#ececff",
+                    "tertiary-fixed-dim": "#c5c0ff",
+                    "secondary-fixed-dim": "#47d6ff",
+                    "error-container": "#ffdad6",
+                    "outline": "#777587",
+                    "on-surface": "#161a2e"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.5rem",
+                    "lg": "0.75rem",
+                    "xl": "1rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Space Grotesk"],
+                    "body": ["Manrope"],
+                    "label": ["Manrope"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .refractive-edge-highlight-1px {
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.1);
+        }
+        .glass-morphism-sm {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .smoked-glass-refraction {
+            backdrop-filter: blur(40px);
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+        .wireframe-overlay {
+            mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+        }
+        .map-bg {
+            background-color: #f2f4ec;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface w-screen h-screen flex flex-col select-none">
+<!-- Canvas: Satellite Map with 3D Wireframe -->
+<div class="fixed inset-0 z-0 map-bg">
+<div class="absolute inset-0 bg-gradient-to-tr from-[#E8EDE4] via-white/80 to-transparent z-10"></div>
+<img class="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-multiply" data-alt="high-altitude minimalist satellite map of university campus with soft mint and off-white color palette and bright sunlight" data-location="Peshawar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbphmseGd2e_NGMVDjIJGFHd9RXFVi7ig51kxuE1Vy6CuVh9otj-DJjq8fRpmxeSeAMcBQ4KZ8iabbwfLmtgeSPrevY0ivO3fn8WIdIHIYsUPlgvmn8iPWDbruKrh0OPDz23lnW69v0NGRBlaUvdSW-LkXdy2lmv0RRLuHU8Sj0NN_rY_GcMX1GxfH68lCHELYXZ-7pAzwDFx2izw4Q6dZai6tbuBVKLbBFE5ZXQgvSXfOeZ78uUQhdqMo1glGmdfHEB2ZllACvHQ"/>
+<!-- 3D Wireframe Overlay -->
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none wireframe-overlay opacity-20">
+<svg class="w-full h-full max-w-4xl" fill="none" viewbox="0 0 800 800" xmlns="http://www.w3.org/2000/svg">
+<path d="M100 600L300 500L500 550L700 450V250L500 350L300 300L100 400V600Z" stroke="#00D2FF" stroke-width="0.5"></path>
+<path d="M300 500V300M500 550V350M100 400L300 300M300 500L500 550M300 300L500 350" stroke="#00D2FF" stroke-width="0.5"></path>
+<circle cx="300" cy="500" fill="#6C63FF" fill-opacity="0.5" r="4"></circle>
+<circle cx="500" cy="550" fill="#6C63FF" fill-opacity="0.5" r="4"></circle>
+</svg>
+</div>
+</div>
+<!-- Weather Pill (Top-Left) -->
+<div class="fixed top-6 left-6 z-50">
+<div class="bg-white/40 backdrop-blur-[25px] border border-white/50 rounded-full px-4 py-2 flex items-center gap-3 shadow-lg refractive-edge-highlight-1px">
+<span class="material-symbols-outlined text-[#00D2FF]" data-icon="wb_sunny" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+<span class="font-headline font-bold text-on-surface text-sm">26°C</span>
+</div>
+</div>
+<!-- Floating Side UI: Search Circle (Aligned with dark mode sizing) -->
+<div class="fixed bottom-10 left-8 z-50">
+<button class="w-14 h-14 rounded-full bg-white/40 backdrop-blur-[30px] refractive-edge-highlight-1px border border-white/15 flex items-center justify-center text-on-surface shadow-2xl active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-2xl" data-icon="search">search</span>
+</button>
+</div>
+<!-- Right Side Utility Stack (Perfectly aligned above the right dock) -->
+<div class="fixed bottom-32 right-8 flex flex-col items-center z-40 p-2 space-y-4">
+<button class="w-12 h-12 rounded-full smoked-glass-refraction flex items-center justify-center text-on-surface/70 hover:bg-white/30 transition-colors shadow-xl">
+<span class="material-symbols-outlined text-xl" data-icon="explore">explore</span>
+</button>
+<button class="w-12 h-12 rounded-full bg-indigo-500/50 backdrop-blur-[40px] border border-white/20 flex items-center justify-center text-white shadow-xl">
+<span class="material-symbols-outlined text-xl" data-icon="3d_rotation">3d_rotation</span>
+</button>
+<button class="w-12 h-12 rounded-full smoked-glass-refraction flex items-center justify-center text-on-surface/70 hover:bg-white/30 transition-colors shadow-xl">
+<span class="material-symbols-outlined text-xl" data-icon="public">public</span>
+</button>
+</div>
+<!-- Bottom Dock (Navigation Dock) -->
+<nav class="fixed bottom-10 right-8 flex items-center justify-end z-50">
+<div class="bg-white/40 backdrop-blur-[30px] rounded-full px-6 py-3 border border-white/15 shadow-2xl flex items-center gap-6 glass-morphism-sm">
+<!-- Icon 1: Bus -->
+<button class="text-on-surface/50 hover:text-on-surface transition-colors active:scale-95 flex flex-col items-center">
+<span class="material-symbols-outlined text-[26px]" data-icon="directions_bus">directions_bus</span>
+</button>
+<!-- Icon 2: Clock (Active State) -->
+<button class="bg-white/40 rounded-full p-2 shadow-inner text-indigo-500 active:scale-95 flex flex-col items-center">
+<span class="material-symbols-outlined text-[26px]" data-icon="alarm" style="font-variation-settings: 'FILL' 1;">alarm</span>
+</button>
+<!-- Icon 3: Shield -->
+<button class="text-on-surface/50 hover:text-on-surface transition-colors active:scale-95 flex flex-col items-center">
+<span class="material-symbols-outlined text-[26px]" data-icon="shield">shield</span>
+</button>
+<!-- Profile Badge with glowing blue ring -->
+<button class="w-10 h-10 rounded-full bg-[#6C63FF] flex items-center justify-center ring-2 ring-indigo-400 ring-offset-0 shadow-[0_0_12px_rgba(108,99,255,0.4)] active:scale-95 transition-transform border border-white/20">
+<span class="text-xs font-bold text-white font-headline">SM</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="relative z-20 flex-grow flex items-center justify-center p-8 pointer-events-none">
+</main>
+<!-- Interaction Overlays -->
+<div class="fixed inset-0 pointer-events-none z-10">
+<!-- Distance Ruler -->
+<div class="absolute top-1/2 left-10 -translate-y-1/2 h-40 w-[1px] bg-gradient-to-b from-transparent via-primary-container to-transparent opacity-50">
+<div class="absolute top-0 -left-1 w-2 h-2 rounded-full bg-primary-container"></div>
+<div class="absolute bottom-0 -left-1 w-2 h-2 rounded-full bg-primary-container"></div>
+</div>
+</div>
+<!-- Refractive Overlays -->
+<div class="fixed top-0 left-0 w-full h-32 bg-gradient-to-b from-white/40 to-transparent opacity-40 pointer-events-none"></div>
+<div class="fixed bottom-0 left-0 w-full h-32 bg-gradient-to-t from-white/40 to-transparent opacity-40 pointer-events-none"></div>
+</body></html>

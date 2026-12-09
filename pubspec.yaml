@@ -1,0 +1,80 @@
+name: napnav
+description: A destination alarm app that wakes you before you reach your stop.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Maps & Location (Google Maps SDK)
+  google_maps_flutter: ^2.9.0
+  geolocator: ^14.0.2
+
+  # Biometrics
+  local_auth: ^2.3.0
+
+  # Background execution
+  flutter_foreground_task: ^8.10.0
+  flutter_activity_recognition: ^4.0.0
+
+  # Alarm & Audio
+  audioplayers: ^6.1.0
+  vibration: ^2.0.0
+  audio_session: ^0.1.21
+  flutter_tts: ^4.0.2
+
+  # Permissions
+  permission_handler: ^11.3.1
+  flutter_local_notifications: ^17.2.2
+  timezone: ^0.9.4
+
+  # Storage (for settings)
+  shared_preferences: ^2.3.4
+
+  # UI
+  google_fonts: ^6.2.1
+  flutter_animate: ^4.5.2
+
+  # State Management
+  flutter_riverpod: ^2.6.1
+
+  # Bluetooth (Anti-Loss Tether)
+  flutter_blue_plus: ^1.35.0
+
+  # Utilities
+  http: ^1.2.2
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  live_activities: ^2.4.3
+  crypto: ^3.0.3
+
+  # Secure Database (AES-256 encrypted SQLite — replaces sqflite)
+  sqflite_sqlcipher: ^3.1.0+1
+  flutter_secure_storage: ^9.2.4
+
+  # Cloud Backup (Zero-Cost "Dumb Locker")
+  google_sign_in: ^6.2.2
+  googleapis: ^14.0.0
+  archive: ^4.0.2
+  connectivity_plus: ^6.1.0
+
+  # Background Scheduling (morning check + monthly backup)
+  workmanager: ^0.5.2
+
+  # Traffic API Client (retries, timeouts, interceptors)
+  dio: ^5.7.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/sounds/
