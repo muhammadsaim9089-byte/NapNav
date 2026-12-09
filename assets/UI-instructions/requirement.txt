@@ -1,0 +1,52 @@
+System Role & Project Vision
+You are a Lead Flutter Engineer and Interaction Designer. The objective is to build a high-fidelity, responsive frontend for a location-based application. The design must reflect an "Architect’s Mindset": functional minimalism, logic-to-execution pipelines, and clean, structural layouts.
+
+Visual Reference Context
+Image 0: Foundation for the UI composition, weather widget style, and map layers.
+
+Image 1, 2, & 3: Primary references for the "Gloop" Selection Indicator and the iridescent glass navigation system.
+
+Phase 1: Structural Responsiveness & Component Logic
+Apple-Standard Dynamic Search:
+
+Component: Implement an expansible SearchAnchor or custom AnimatableContainer.
+
+Idle State: A compact, glass-morphic field inset within the map view as seen in Image 0.
+
+Active State (Focus): Upon tap, the bar must expand horizontally to the safe area margins. A "Cancel" button must slide in from the right using a SlideTransition. Simultaneously, apply a BackdropFilter to the background map to create a focused search environment.
+
+Adaptive Floating Navigation:
+
+Placement: A single, flexible container aligned to the Bottom Center of the device's SafeArea.
+
+Responsiveness: Use auto-layout (Flex/Row) to ensure icons remain centered and evenly spaced regardless of screen width, mirroring the native iOS Contacts/App Store layout seen in Image 2 and 3.
+
+Phase 2: "Liquid Glass" Aesthetics
+Material Specification:
+
+Apply this effect to the Weather Widget, Search Bar, and Navigation Bar.
+
+Technical Implementation: Use BackdropFilter with sigmaX: 25.0, sigmaY: 25.0 and saturate(180%).
+
+Styling: High border-radius: 20px, a LinearGradient (white at 15% opacity to transparent), and a 0.5-width white border at 20% opacity to create a "glass edge" with an internal glow.
+
+Phase 3: The "Gloop" Physics (The Moving Finger)
+The Selection Indicator:
+
+Visual: A soft, blurred, iridescent rectangle situated behind the active navigation icons, as demonstrated in Image 1, 2, and 3.
+
+Motion Engine: Use the flutter_animate library or a custom SpringSimulation.
+
+The Physics: Avoid linear interpolation. Implement "Squash and Stretch" logic. When the user switches tabs, the indicator must "gloop" (elongate) toward the target destination, snap its trail forward, and perform a slight overshoot before settling into a centered position.
+
+Phase 4: Environmental Context & Theme
+Dynamic Map Layer: The base map must automatically toggle between a dark-mode minimal grid (referencing the dark theme in Image 0) and a light-mode grid based on the system's Brightness setting.
+
+Architecture: Prioritize modular code. Use AI-assisted development techniques to ensure the logic-to-execution pipeline is high-speed and functional.
+
+Deliverables
+
+
+A complete pubspec.yaml snippet including flutter_animate and google_maps_flutter.
+
+Detailed comments explaining the spring constants used for the "gloop" animation.
