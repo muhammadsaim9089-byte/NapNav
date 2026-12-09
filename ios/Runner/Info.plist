@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- ── App Info ──────────────────────────────── -->
+	<key>CFBundleDevelopmentRegion</key>
+	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>CFBundleDisplayName</key>
+	<string>NapNav</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>NapNav</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(FLUTTER_BUILD_NAME)</string>
+	<key>CFBundleVersion</key>
+	<string>$(FLUTTER_BUILD_NUMBER)</string>
+	
+	<!-- ── Dynamic Island / Live Activities ──────── -->
+	<key>NSSupportsLiveActivities</key>
+	<true/>
+	
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+
+	<!-- ── Launch Storyboard ────────────────────── -->
+	<key>UILaunchStoryboardName</key>
+	<string>LaunchScreen</string>
+	<key>UIMainStoryboardFile</key>
+	<string>Main</string>
+
+	<!-- ── Supported Orientations ────────────────── -->
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+	<key>UISupportedInterfaceOrientations~ipad</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationPortraitUpsideDown</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+
+	<!-- ── Location Permissions ──────────────────── -->
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>NapNav needs your location to track how far you are from your destination.</string>
+	<key>NSLocationAlwaysUsageDescription</key>
+	<string>NapNav needs background location access to alert you when you are near your destination, even when the app is minimized.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>NapNav needs continuous location access to wake you up before you reach your stop. Allow "Always" for background tracking.</string>
+
+	<!-- ── Background Modes ──────────────────────── -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+		<string>fetch</string>
+		<string>audio</string>
+		<string>processing</string>
+		<string>bluetooth-central</string>
+	</array>
+
+	<!-- ── Notifications ─────────────────────────── -->
+	<key>NSUserNotificationUsageDescription</key>
+	<string>NapNav sends notifications to alert you when approaching your destination.</string>
+
+	<!-- ── Motion / Activity Recognition (Dead Reckoning) ───── -->
+	<key>NSMotionUsageDescription</key>
+	<string>NapNav uses motion data to detect whether you are still traveling when GPS signal is lost underground, ensuring your alarm fires at the right moment.</string>
+
+	<!-- ── Bluetooth (Anti-Loss Tether) ────────────── -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>NapNav monitors your Bluetooth device to alert you if you leave it behind when your alarm goes off.</string>
+	<key>NSBluetoothPeripheralUsageDescription</key>
+	<string>NapNav uses Bluetooth to detect if your device is nearby when you arrive at your destination.</string>
+
+	<!-- ── Status Bar ────────────────────────────── -->
+	<key>UIStatusBarHidden</key>
+	<false/>
+	<key>UIViewControllerBasedStatusBarAppearance</key>
+	<true/>
+</dict>
+</plist>
